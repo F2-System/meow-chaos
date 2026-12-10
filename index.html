@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1b">
+  <meta name="description" content="Aperte Meow. Você foi avisado.">
+  <title>MEOW.exe — Cat Chaos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="MEOW.exe início"><span class="mark">✳</span> MEOW<span class="muted">.exe</span></a>
+      <div class="status"><span class="status-dot"></span><span id="statusText">SISTEMA FELINO ONLINE</span></div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> UM EXPERIMENTO ALTAMENTE CIENTÍFICO <span class="eyebrow-line"></span></div>
+      <div class="hero-cat" aria-hidden="true"> ฅ^•ﻌ•^ฅ </div>
+      <h1>DON'T BE<br><span>SHY.</span></h1>
+      <p class="intro">Existe um botão. Ele faz <em>meow</em>.<br>O que poderia dar errado?</p>
+      <button class="meow-button" id="meowButton" type="button">
+        <span class="button-spark">✦</span><span id="buttonLabel">MEOW</span><span class="button-arrow">↗</span>
+      </button>
+      <div class="hint"><span class="hint-key">CLICK</span> PARA LIBERTAR O CAOS <span class="hint-sep">/</span> <span id="clickCount">0</span> DE 5</div>
+    </section>
+
+    <section class="chaos-stage" id="chaosStage" aria-label="Área de caos felino">
+      <div class="stage-grid" aria-hidden="true"></div>
+      <div class="stage-label"><span>LIVE CAT FEED</span><span id="stageLevel">LEVEL 0 — PEACEFUL</span></div>
+      <div class="cat-layer" id="catLayer"></div>
+      <div class="big-message" id="bigMessage" aria-live="polite"></div>
+      <div class="stage-footer"><span>CAT POPULATION: <b id="catCount">0</b></span><span>CHAOS INDEX: <b id="chaosIndex">00%</b></span></div>
+    </section>
+
+    <footer class="footer"><span>MADE WITH <b>♥</b> & A QUESTIONABLE AMOUNT OF CATS</span><span>© 2026 MEOW LABS</span></footer>
+  </main>
+
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
